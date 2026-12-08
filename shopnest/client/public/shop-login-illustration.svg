@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" fill="none">
+  <path d="M42 157c5-42 36-71 75-72 18-44 71-62 111-39 37 21 52 64 39 102 30 18 40 54 23 82H63c-20-20-28-46-21-73Z" fill="#EAF5E4"/>
+  <ellipse cx="196" cy="218" rx="137" ry="13" fill="#D8E9D0"/>
+  <path d="M169 94h112l12 116H154l15-116Z" fill="#4C991A"/>
+  <path d="M188 99c0-49 13-76 36-76s36 27 36 76M207 99c0-49 7-69 17-69s17 20 17 69" stroke="#377C13" stroke-width="7" stroke-linecap="round"/>
+  <path d="M164 112h113l10 97H154l10-97Z" fill="url(#bag)"/>
+  <path d="M171 118h100" stroke="#71B933" stroke-width="3" opacity=".7"/>
+  <path d="M59 152h99l5 62H58l1-62Z" fill="#DFA24D"/>
+  <path d="M59 152h99l-14 14H73l-14-14Z" fill="#F2C77F"/>
+  <path d="M101 152v-9c0-8 6-14 14-14h11c7 0 13 6 13 14v9" stroke="#F8E1B5" stroke-width="9"/>
+  <path d="M90 184h19m3 0h5m8-8-8 8 8 8" stroke="#9A7136" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m43 100-8-14m24 4-2-16m-29 33-15-2" stroke="#398216" stroke-width="5" stroke-linecap="round"/>
+  <defs><linearGradient id="bag" x1="154" y1="112" x2="283" y2="209" gradientUnits="userSpaceOnUse"><stop stop-color="#64B51D"/><stop offset="1" stop-color="#34820E"/></linearGradient></defs>
+</svg>

@@ -1,0 +1,283 @@
+.contact-page {
+  padding-top: 18px;
+}
+
+.contact-hero {
+  position: relative;
+  display: grid;
+  min-height: 420px;
+  grid-template-columns: minmax(0, 1.18fr) minmax(390px, .92fr);
+  margin-bottom: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 0;
+  border-radius: 24px;
+  background: #faf5eb;
+  box-shadow: 0 14px 34px rgb(49 59 37 / 8%);
+}
+
+.contact-hero::before {
+  position: absolute;
+  z-index: 1;
+  right: 42%;
+  bottom: -20%;
+  left: -8%;
+  height: 42%;
+  border-radius: 50% 58% 0 0 / 58% 72% 0 0;
+  background: #e6edc7;
+  content: '';
+  pointer-events: none;
+  transform: rotate(-2deg);
+}
+
+.contact-hero::after {
+  position: absolute;
+  z-index: 1;
+  top: -44%;
+  left: 46%;
+  width: 20%;
+  height: 190%;
+  border-left: 2px solid rgb(255 255 255 / 54%);
+  border-radius: 50%;
+  box-shadow: -16px 0 rgb(255 255 255 / 13%), -34px 0 rgb(255 255 255 / 9%);
+  content: '';
+  pointer-events: none;
+}
+
+.contact-hero-copy {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  padding: 46px 14px 48px clamp(30px, 4.4vw, 72px);
+}
+
+.contact-hero-copy .contact-eyebrow {
+  color: #4f793d;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+.contact-hero-copy h1 {
+  margin: 13px 0 12px;
+  color: #203a27;
+  font: 700 clamp(46px, 4.3vw, 68px)/1.04 'Playfair Display', Georgia, serif;
+  letter-spacing: -1.4px;
+}
+
+.contact-hero-copy>p {
+  max-width: 580px;
+  margin: 0 0 28px;
+  color: #5f625a;
+  font-size: clamp(14px, 1.12vw, 17px);
+  line-height: 1.55;
+}
+
+.contact-hero-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 0;
+  max-width: 780px;
+}
+
+.contact-hero-detail {
+  display: flex;
+  min-width: 0;
+  min-height: 58px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 14px;
+  color: #253a27;
+  text-decoration: none;
+}
+
+.contact-hero-detail:first-child {
+  padding-left: 0;
+}
+
+.contact-hero-detail:not(:last-child) {
+  border-right: 1px solid #d7dfb5;
+}
+
+.contact-hero-detail-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  place-items: center;
+  border-radius: 13px;
+  background: #e7efc9;
+  color: #315f36;
+}
+
+.contact-hero-detail-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+}
+
+.contact-hero-detail>span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.contact-hero-detail b {
+  color: #2b512f;
+  font-size: 13px;
+}
+
+.contact-hero-detail small {
+  overflow-wrap: anywhere;
+  color: #343830;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.contact-hero-detail:hover small {
+  color: #315f36;
+}
+
+.contact-hero-media {
+  position: relative;
+  z-index: 0;
+  min-width: 0;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.contact-hero-media::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 -1px;
+  width: 35%;
+  background: linear-gradient(90deg, #faf5eb 0%, rgb(250 245 235 / 82%) 20%, rgb(250 245 235 / 18%) 75%, transparent 100%);
+  content: '';
+  pointer-events: none;
+}
+
+.contact-hero-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% center;
+}
+
+@media (max-width: 1050px) {
+  .contact-hero {
+    min-height: 390px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(310px, .9fr);
+  }
+
+  .contact-hero-copy {
+    padding-left: 32px;
+  }
+
+  .contact-hero-copy h1 {
+    font-size: clamp(42px, 5vw, 56px);
+  }
+
+  .contact-hero-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 8px;
+  }
+
+  .contact-hero-detail:nth-child(2) {
+    border-right: 0;
+  }
+
+  .contact-hero-detail:last-child {
+    padding-left: 0;
+  }
+
+  .contact-hero-media {
+    min-height: 390px;
+  }
+}
+
+@media (max-width: 700px) {
+  .contact-page {
+    padding-top: 12px;
+  }
+
+  .contact-hero {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 20px;
+  }
+
+  .contact-hero::before {
+    right: -5%;
+    bottom: 29%;
+    left: -12%;
+    height: 18%;
+  }
+
+  .contact-hero::after {
+    top: 44%;
+    left: 70%;
+    width: 36%;
+    height: 75%;
+  }
+
+  .contact-hero-copy {
+    padding: 27px 22px 24px;
+  }
+
+  .contact-hero-copy h1 {
+    margin: 8px 0 9px;
+    font-size: clamp(42px, 11vw, 54px);
+  }
+
+  .contact-hero-copy>p {
+    margin-bottom: 19px;
+    font-size: 14px;
+  }
+
+  .contact-hero-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .contact-hero-detail,
+  .contact-hero-detail:first-child,
+  .contact-hero-detail:last-child {
+    min-height: 62px;
+    padding: 7px 0;
+    border-right: 0;
+  }
+
+  .contact-hero-detail:not(:last-child) {
+    border-bottom: 1px solid #d7dfb5;
+  }
+
+  .contact-hero-detail-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .contact-hero-media {
+    min-height: 250px;
+  }
+
+  .contact-hero-media::after {
+    inset: -1px 0 auto;
+    width: 100%;
+    height: 20%;
+    background: linear-gradient(180deg, #faf5eb, rgb(250 245 235 / 20%), transparent);
+  }
+
+  .contact-hero-media img {
+    object-position: 63% 42%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-hero-copy>* ,
+  .contact-hero-media img {
+    animation: none !important;
+  }
+}

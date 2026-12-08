@@ -1,0 +1,199 @@
+.shop-page-banner {
+  position: relative;
+  display: flex;
+  min-height: clamp(350px, 31vw, 470px);
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0 0 28px;
+  border-radius: 22px;
+  background: #faf5eb;
+  box-shadow: 0 14px 32px rgb(55 47 32 / 8%);
+}
+
+.shop-page-banner::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, #faf5eb 0%, #faf5eb 34%, rgb(250 245 235 / 96%) 42%, rgb(250 245 235 / 55%) 54%, transparent 70%);
+  content: '';
+  pointer-events: none;
+}
+
+.shop-page-banner::after {
+  position: absolute;
+  z-index: 0;
+  top: -42%;
+  right: 8%;
+  width: 38%;
+  height: 140%;
+  border: 1px solid rgb(255 255 255 / 65%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 16px rgb(255 255 255 / 14%), 0 0 0 34px rgb(255 255 255 / 10%);
+  content: '';
+  pointer-events: none;
+}
+
+.shop-banner-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: min(50%, 650px);
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 38px 0 38px clamp(28px, 5.2vw, 84px);
+}
+
+.shop-banner-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #697064;
+  font-size: 13px;
+}
+
+.shop-breadcrumb-arrow {
+  color: #56813d;
+}
+
+.shop-banner-title {
+  max-width: 640px;
+  margin: 5px 0 12px;
+  color: #25291f;
+  font: 700 clamp(38px, 4.1vw, 64px)/1.06 'Playfair Display', Georgia, serif;
+  letter-spacing: -1.5px;
+}
+
+.shop-banner-title strong {
+  color: #315d31;
+  font-weight: inherit;
+}
+
+.shop-banner-description {
+  max-width: 540px;
+  margin: 0 0 23px;
+  color: #5e625a;
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.55;
+}
+
+.shop-banner-cta {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 28px;
+  background: #286e21;
+  box-shadow: 0 7px 16px rgb(34 81 25 / 20%);
+  color: #fff;
+  cursor: pointer;
+  font: 600 15px/1 'DM Sans', Arial, sans-serif;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.shop-banner-cta:hover {
+  transform: translateY(-2px);
+  background: #204f20;
+  box-shadow: 0 10px 20px rgb(34 81 25 / 25%);
+}
+
+.shop-banner-cta:focus-visible {
+  outline: 3px solid #b9d593;
+  outline-offset: 3px;
+}
+
+.shop-banner-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 auto;
+  width: 72%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+@media (max-width: 900px) {
+  .shop-page-banner {
+    min-height: 360px;
+  }
+
+  .shop-banner-content {
+    width: 56%;
+    padding-left: 36px;
+  }
+
+  .shop-banner-title {
+    font-size: clamp(36px, 5vw, 48px);
+  }
+
+  .shop-banner-image {
+    width: 67%;
+    object-position: 48% center;
+  }
+}
+
+@media (max-width: 600px) {
+  .shop-page-banner {
+    display: grid;
+    min-height: 0;
+    grid-template-rows: auto minmax(185px, 56vw);
+    margin-bottom: 22px;
+    border-radius: 18px;
+  }
+
+  .shop-page-banner::before {
+    background: linear-gradient(180deg, #faf5eb 0%, #faf5eb 54%, rgb(250 245 235 / 55%) 70%, transparent 100%);
+  }
+
+  .shop-page-banner::after {
+    top: 48%;
+    right: -8%;
+    width: 70%;
+    height: 75%;
+  }
+
+  .shop-banner-content {
+    width: auto;
+    padding: 24px 22px 19px;
+  }
+
+  .shop-banner-breadcrumb {
+    font-size: 12px;
+  }
+
+  .shop-banner-title {
+    margin: 5px 0 9px;
+    font-size: clamp(34px, 9vw, 43px);
+    letter-spacing: -1px;
+  }
+
+  .shop-banner-description {
+    max-width: 440px;
+    margin-bottom: 17px;
+    font-size: 14px;
+    line-height: 1.48;
+  }
+
+  .shop-banner-cta {
+    min-height: 45px;
+    padding: 0 19px;
+    font-size: 14px;
+  }
+
+  .shop-banner-image {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 100%;
+    object-position: center 57%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-banner-cta {
+    transition: none;
+  }
+}

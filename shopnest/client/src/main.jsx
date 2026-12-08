@@ -1,0 +1,2 @@
+import React from 'react';import{createRoot}from'react-dom/client';import{BrowserRouter}from'react-router-dom';import{ToastContainer}from'react-toastify';import'./styles.css';import'./page-restoration.css';import'./cart-restoration.css';import'./checkout-restoration.css';import'./admin-dashboard.css';import App from'./App.jsx';createRoot(document.getElementById('root')).render(<BrowserRouter><App/><ToastContainer position="bottom-right" autoClose={2200}/></BrowserRouter>);
+import 'react-toastify/dist/ReactToastify.css';

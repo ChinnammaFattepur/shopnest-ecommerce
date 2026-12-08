@@ -1,0 +1,475 @@
+.sn-admin-payments {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+    color: #15251a;
+}
+
+.sn-admin-payments .sn-payment-page-heading,
+.sn-admin-payments .sn-payment-card-heading,
+.sn-admin-payments .sn-payment-transactions-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.sn-admin-payments .sn-payment-page-heading {
+    margin: 0 4px 2px;
+}
+
+.sn-admin-payments .sn-payment-page-heading h1 {
+    margin: 0 0 5px;
+    color: #15251a;
+    font-size: 30px;
+    letter-spacing: -.8px;
+}
+
+.sn-admin-payments .sn-payment-page-heading>div>p:last-child {
+    margin: 0;
+    color: var(--sn-muted);
+    font-size: 15px;
+}
+
+.sn-admin-payments .sn-payment-page-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+}
+
+.sn-admin-payments .sn-payment-period {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 13px;
+    border: 1px solid var(--sn-border);
+    border-radius: 11px;
+    background: #fff;
+    color: #286c35;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.sn-admin-payments .sn-payment-period svg {
+    width: 16px;
+    height: 16px;
+}
+
+.sn-admin-payments .sn-payment-period select {
+    max-width: 126px;
+    padding: 0 14px 0 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #26352a;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sn-admin-payments .sn-payment-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.sn-admin-payments .sn-payment-stat-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    min-width: 0;
+    min-height: 132px;
+    padding: 17px;
+    border: 1px solid #e9eee8;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 16px #20352008;
+}
+
+.sn-admin-payments .sn-payment-stat-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    background: #eaf8e5;
+    color: #24843a;
+}
+
+.sn-admin-payments .sn-payment-stat-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.sn-admin-payments .sn-payment-stat-card.red .sn-payment-stat-icon {
+    background: #fff0ef;
+    color: #ce3838;
+}
+
+.sn-admin-payments .sn-payment-stat-card.amber .sn-payment-stat-icon {
+    background: #fff7e5;
+    color: #a66c12;
+}
+
+.sn-admin-payments .sn-payment-stat-copy {
+    display: grid;
+    min-width: 0;
+    gap: 5px;
+    padding-top: 1px;
+}
+
+.sn-admin-payments .sn-payment-stat-label {
+    color: #536055;
+    font-size: 13px;
+    font-weight: 550;
+}
+
+.sn-admin-payments .sn-payment-stat-copy>strong {
+    overflow: hidden;
+    color: #17251a;
+    font-size: clamp(19px, 1.6vw, 24px);
+    letter-spacing: -.45px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sn-admin-payments .sn-payment-change {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #707a71;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.sn-admin-payments .sn-payment-change svg {
+    width: 14px;
+    height: 14px;
+}
+
+.sn-admin-payments .sn-payment-change.positive { color: #198738; }
+.sn-admin-payments .sn-payment-change.negative { color: #cc3838; }
+.sn-admin-payments .sn-payment-change.neutral { font-weight: 500; }
+
+.sn-admin-payments .sn-payment-analytics-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, .95fr);
+    gap: 16px;
+    min-width: 0;
+}
+
+.sn-admin-payments .sn-payment-chart-card,
+.sn-admin-payments .sn-payment-transactions-card {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #e9eee8;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 16px #20352008;
+}
+
+.sn-admin-payments .sn-payment-card-heading {
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.sn-admin-payments .sn-payment-card-heading h2,
+.sn-admin-payments .sn-payment-transactions-heading h2 {
+    margin: 0;
+    color: #1b291e;
+    font-size: 17px;
+    letter-spacing: -.25px;
+}
+
+.sn-admin-payments .sn-payment-segmented {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid #e6ece4;
+    border-radius: 10px;
+    background: #fbfcfa;
+}
+
+.sn-admin-payments .sn-payment-segmented button {
+    padding: 6px 9px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #59635b;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.sn-admin-payments .sn-payment-segmented button.active {
+    background: #27863a;
+    color: #fff;
+}
+
+.sn-admin-payments .sn-payment-method-caption {
+    color: #7a857b;
+    font-size: 12px;
+}
+
+.sn-admin-payments .sn-payment-trend-chart {
+    width: 100%;
+    height: 238px;
+}
+
+.sn-admin-payments .sn-payment-methods-body {
+    display: grid;
+    grid-template-columns: minmax(145px, 1fr) minmax(120px, .85fr);
+    align-items: center;
+    gap: 12px;
+    min-height: 238px;
+}
+
+.sn-admin-payments .sn-payment-donut-wrap {
+    position: relative;
+    width: 100%;
+    height: 205px;
+    min-width: 0;
+}
+
+.sn-admin-payments .sn-payment-donut-total {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 3px;
+    pointer-events: none;
+}
+
+.sn-admin-payments .sn-payment-donut-total strong {
+    color: #17251a;
+    font-size: 16px;
+}
+
+.sn-admin-payments .sn-payment-donut-total span {
+    color: #788178;
+    font-size: 10px;
+}
+
+.sn-admin-payments .sn-payment-method-legend {
+    display: grid;
+    gap: 13px;
+}
+
+.sn-admin-payments .sn-payment-method-legend>div {
+    display: grid;
+    grid-template-columns: 9px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 7px;
+    color: #48534a;
+    font-size: 11px;
+}
+
+.sn-admin-payments .sn-payment-method-legend i {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+}
+
+.sn-admin-payments .sn-payment-method-legend b {
+    color: #26352a;
+    font-size: 11px;
+}
+
+.sn-admin-payments .sn-payment-empty {
+    display: grid;
+    place-items: center;
+    min-height: 210px;
+    margin: 0;
+    color: #7b857d;
+    font-size: 13px;
+    text-align: center;
+}
+
+.sn-admin-payments .sn-payment-transactions-heading {
+    margin-bottom: 14px;
+}
+
+.sn-admin-payments .sn-payment-transactions-heading p {
+    margin: 4px 0 0;
+    color: #7a857b;
+    font-size: 12px;
+}
+
+.sn-admin-payments .sn-payment-view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 0 5px 8px;
+    border: 0;
+    background: transparent;
+    color: #24843a;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.sn-admin-payments .sn-payment-view-all svg {
+    width: 15px;
+    height: 15px;
+}
+
+.sn-admin-payments .sn-payment-table {
+    min-width: 850px;
+}
+
+.sn-admin-payments .sn-payment-table th,
+.sn-admin-payments .sn-payment-table td {
+    padding: 12px 10px;
+}
+
+.sn-admin-payments .sn-payment-table td:first-child {
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.sn-admin-payments .sn-payment-table .sn-payment-id-missing {
+    color: #89928a;
+    font-weight: 450;
+}
+
+.sn-admin-payments .sn-payment-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: #eef2ef;
+    color: #667168;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.sn-admin-payments .sn-payment-status.success { background: #e5f7df; color: #177331; }
+.sn-admin-payments .sn-payment-status.failed { background: #ffebea; color: #bd302e; }
+.sn-admin-payments .sn-payment-status.refunded { background: #fff1c9; color: #94600a; }
+
+.sn-admin-payments .sn-admin-error button {
+    margin-left: 10px;
+    padding: 5px 10px;
+    border: 1px solid currentColor;
+    border-radius: 7px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 1250px) {
+    .sn-admin-payments .sn-payment-analytics-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+    }
+    .sn-admin-payments .sn-payment-stat-card {
+        gap: 10px;
+        padding: 14px;
+    }
+}
+
+@media (max-width: 950px) {
+    .sn-admin-payments .sn-payment-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sn-admin-payments .sn-payment-analytics-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .sn-admin-payments .sn-payment-methods-body {
+        grid-template-columns: minmax(180px, .8fr) minmax(160px, 1fr);
+    }
+}
+
+@media (max-width: 680px) {
+    .sn-admin-payments {
+        gap: 14px;
+    }
+    .sn-admin-payments .sn-payment-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        margin: 0 1px;
+    }
+    .sn-admin-payments .sn-payment-page-heading h1 {
+        font-size: 25px;
+    }
+    .sn-admin-payments .sn-payment-page-heading>div>p:last-child {
+        max-width: 38ch;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+    .sn-admin-payments .sn-payment-page-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    .sn-admin-payments .sn-payment-period {
+        min-height: 39px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+    .sn-admin-payments .sn-payment-stat-grid {
+        gap: 9px;
+    }
+    .sn-admin-payments .sn-payment-stat-card {
+        min-height: 122px;
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px;
+        border-radius: 13px;
+    }
+    .sn-admin-payments .sn-payment-stat-icon {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+    }
+    .sn-admin-payments .sn-payment-stat-icon svg {
+        width: 19px;
+        height: 19px;
+    }
+    .sn-admin-payments .sn-payment-stat-label { font-size: 11px; }
+    .sn-admin-payments .sn-payment-stat-copy>strong { font-size: 18px; }
+    .sn-admin-payments .sn-payment-change { font-size: 10px; }
+    .sn-admin-payments .sn-payment-chart-card,
+    .sn-admin-payments .sn-payment-transactions-card {
+        padding: 14px 12px;
+        border-radius: 14px;
+    }
+    .sn-admin-payments .sn-payment-card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .sn-admin-payments .sn-payment-card-heading h2,
+    .sn-admin-payments .sn-payment-transactions-heading h2 { font-size: 16px; }
+    .sn-admin-payments .sn-payment-segmented { max-width: 100%; }
+    .sn-admin-payments .sn-payment-segmented button { padding: 6px 8px; }
+    .sn-admin-payments .sn-payment-trend-chart { height: 220px; }
+    .sn-admin-payments .sn-payment-methods-body {
+        grid-template-columns: minmax(130px, 1fr) minmax(110px, .9fr);
+        gap: 5px;
+        min-height: 190px;
+    }
+    .sn-admin-payments .sn-payment-donut-wrap { height: 185px; }
+    .sn-admin-payments .sn-payment-donut-total strong { font-size: 13px; }
+    .sn-admin-payments .sn-payment-donut-total span { font-size: 9px; }
+    .sn-admin-payments .sn-payment-method-legend { gap: 10px; }
+    .sn-admin-payments .sn-payment-method-legend>div { font-size: 10px; }
+    .sn-admin-payments .sn-payment-transactions-heading { align-items: flex-start; }
+    .sn-admin-payments .sn-payment-transactions-heading p { max-width: 29ch; line-height: 1.45; }
+    .sn-admin-payments .sn-payment-table { min-width: 850px; }
+}
+
+@media (max-width: 380px) {
+    .sn-admin-payments .sn-payment-methods-body {
+        grid-template-columns: minmax(115px, .9fr) minmax(105px, 1fr);
+    }
+    .sn-admin-payments .sn-payment-period { gap: 5px; }
+}

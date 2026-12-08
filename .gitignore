@@ -1,0 +1,22 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+.DS_Store
+# Build files
+build/
+
+# Log files
+*.log
+npm-debug.log*
+
+# Windows files
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+
+# IDE settings
+.idea/
