@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
+import { fileURLToPath } from 'node:url';
 import connectDB from './config/db.js';
 import api from './routes/api.js';
 import { verifyEmailTransport } from './utils/emailService.js';
@@ -56,6 +57,19 @@ app.use('/api/auth/resend-otp', otpLimiter);
 app.use('/api/auth/verify-otp', otpLimiter);
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok', service: 'ShopNest API' }));
+
+// Vercel may reuse this module across invocations. Share the cached connection
+// promise and fail the request cleanly if MongoDB cannot be reached.
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error('MongoDB connection unavailable:', error.message);
+    res.status(503).json({ message: 'Database temporarily unavailable' });
+  }
+});
+
 app.use('/api', api);
 
 app.use('/api', (req, res) => {
@@ -76,8 +90,15 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: 'Server error' });
 });
 
-const port = process.env.PORT || 5000;
-connectDB().then(() => {
+export default app;
+
+// Keep the existing npm run dev / npm start workflow for local development.
+const isDirectRun = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+if (isDirectRun) {
+  const port = process.env.PORT || 5000;
   app.listen(port, () => console.log('ShopNest API running on ' + port));
-  void verifyEmailTransport();
-});
+  void connectDB().catch((error) => {
+    console.error('MongoDB connection unavailable:', error.message);
+  });
+  if (!process.env.VERCEL) void verifyEmailTransport();
+}

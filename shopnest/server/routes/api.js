@@ -3,12 +3,32 @@ import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
+import { waitUntil } from '@vercel/functions';
 import { User, LoginOtp, Product, Category, CalendarEvent, ReturnRequest, Order, Contact, Cart, Wishlist, Setting, Newsletter } from '../models/index.js';
 import { protect, adminOnly, userOnly, storefrontUser } from '../middleware/auth.js';
 import { isEmailConfigured, sendLoginOtpEmail, sendOrderConfirmationEmail, sendReturnStatusEmail } from '../utils/emailService.js';
 import { normalizeWhatsAppNumber, orderWhatsAppParameters, sendWhatsAppTemplate } from '../utils/whatsappService.js';
 
 const r = Router();
+
+function scheduleWhatsAppTask(task) {
+  if (process.env.VERCEL) {
+    const taskPromise = Promise.resolve()
+      .then(task)
+      .catch(error => {
+        console.error('WhatsApp background task failed:', error);
+      });
+    waitUntil(taskPromise);
+  } else {
+    setImmediate(() => {
+      void Promise.resolve()
+        .then(task)
+        .catch(error => {
+          console.error('WhatsApp background task failed:', error);
+        });
+    });
+  }
+}
 
 r.get('/webhooks/whatsapp', (req, res) => {
   const valid = req.query['hub.mode'] === 'subscribe' && req.query['hub.verify_token'] && req.query['hub.verify_token'] === process.env.WHATSAPP_VERIFY_TOKEN;
@@ -86,7 +106,7 @@ const queueWhatsAppNotification = async (order, type, to, parameters) => {
     order.whatsappNotifications.push(notification);
     await order.save();
     const id = notification._id;
-    setImmediate(() => { void deliverWhatsAppNotification(order._id, id, type, to, parameters); });
+    scheduleWhatsAppTask(() => deliverWhatsAppNotification(order._id, id, type, to, parameters));
     return notification;
   } catch (error) {
     console.error('Could not queue WhatsApp notification:', error);
@@ -1156,7 +1176,7 @@ r.post('/admin/orders/:id/whatsapp/:notificationId/retry', protect, adminOnly, a
       { new: true }
     );
     if (!retryOrder) return res.status(409).json({ message: 'This notification has already been retried.' });
-    setImmediate(() => { void deliverWhatsAppNotification(retryOrder._id, notification._id, notification.type, to, params); });
+    scheduleWhatsAppTask(() => deliverWhatsAppNotification(retryOrder._id, notification._id, notification.type, to, params));
     res.status(202).json({ message: 'WhatsApp notification retry queued.' });
   } catch (error) { res.status(400).json({ message: error.message || 'Could not retry WhatsApp notification.' }); }
 });
